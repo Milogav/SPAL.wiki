@@ -19,16 +19,16 @@ In addition, **2 extra modules** have been included under the 'Utils' section:
    - [Dicom2nii conversion](#Dicom2nii-conversion)
 
 ## Bias correction
-The bias correction module performs the following computations:
+The bias correction module performs the following **computations**:
    - Calculate the average volume of the valid volumes inside the selected averaging frame
    - Estime the bias field of the average volume using N4 ITK bias correction algorithm
    - Use this bias field to correct each volume in the input BOLD series
 
-The input arguments of the module are:
-   - Input BOLD volume: path to a 4D .nii |.nii.gz file representing the raw BOLD serie.
-   - Input uterus mask: path to a 3D .nii |.nii.gz file representing the uterus mask for all the volumes in the serie. The mask voxel values should be 0 for background and 1 for uterus
-   - Output folder: path to the folder to store the results of the execution
-   - Output filename: name for the output bias corrected BOLD serie (default = bc_vols)
+The _input arguments_ of the module are:
+   - _Input BOLD volume_: path to a 4D .nii |.nii.gz file representing the raw BOLD serie.
+   - _Input uterus mask_: path to a 3D .nii |.nii.gz file representing the uterus mask for all the volumes in the serie. The mask voxel values should be 0 for background and 1 for uterus
+   - _Output folder_: path to the folder to store the results of the execution
+   - _Output filename_: name for the output bias corrected BOLD serie (default = bc_vols)
 
 ## Intra-volume movement correction
 ## 1st outlier rejection and reference volume extaction
