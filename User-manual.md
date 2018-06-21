@@ -32,6 +32,8 @@ The **input arguments** of the module are:
 
    - **_First/Last volume of the averaging frame_**: defines the range of volumes that will be inspected to calculate the average volume, including the first and last volumes selected. The first volume in the series corresponds to volume number 0. If the last volume selected exceeds the maximum number of volumes, all volumes from the first volume are selected for averaging.
 
+   - The remaining parameters define some options for N4 ITK bias field correction. See Slicer's [doc](https://www.slicer.org/wiki/Documentation/4.3/Modules/N4ITKBiasFieldCorrection) for more information.
+
 ## Intra-volume movement correction
 ## 1st outlier rejection and reference volume extaction
 ## Initial uterus rigid registration
