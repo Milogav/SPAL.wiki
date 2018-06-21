@@ -30,6 +30,8 @@ The **input arguments** of the module are:
    - **_Output folder_**: path to the folder to store the results of the execution
    - **_Output filename_**: name for the output bias corrected BOLD serie (default = bc_vols)
 
+   - **_First/Last volume of the averaging frame_**: 
+
 ## Intra-volume movement correction
 ## 1st outlier rejection and reference volume extaction
 ## Initial uterus rigid registration
