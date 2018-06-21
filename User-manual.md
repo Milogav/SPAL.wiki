@@ -1,4 +1,4 @@
-The intention of this user manual is to just to provide some guidance regarding the execution of the extension. For an explanation of the underlaying algorithms, please refer to the [paper](http://dx.doi.org/10.1002/jmri.25585)
+The intention of this user manual is to just to provide some guidance regarding the execution of the extension. For an explanation of the underlaying algorithms, please refer to the [paper](http://dx.doi.org/10.1002/jmri.25585).
 
 ## Execution pipeline
 
