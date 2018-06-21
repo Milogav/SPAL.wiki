@@ -30,7 +30,7 @@ The **input arguments** of the module are:
    - **_Output folder_**: path to the folder to store the results of the execution
    - **_Output filename_**: name for the output bias corrected BOLD serie (default = bc_vols)
 
-   - **_First/Last volume of the averaging frame_**: 
+   - **_First/Last volume of the averaging frame_**: defines the range of volumes that will be inspected to calculate the average volume, including the first and last volumes selected. The first volume in the series corresponds to volume number 0. If the last volume selected exceeds the maximum number of volumes, all volumes from the first volume are selected for averaging.
 
 ## Intra-volume movement correction
 ## 1st outlier rejection and reference volume extaction
