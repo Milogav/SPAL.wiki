@@ -34,7 +34,20 @@ The **input arguments** of the module are:
 
    - The remaining parameters define some options for N4 ITK bias field correction. See Slicer's [doc](https://www.slicer.org/wiki/Documentation/4.3/Modules/N4ITKBiasFieldCorrection) for more information.
 
+The **outputs** of the module are:
+   - The bias corrected BOLD serie, as a 4D .nii.gz file
+   - The estimated bias field of the average volume, as a 3D .nii.gz file
+
 ## Intra-volume movement correction
+The intra-volume movement correction module performs the following **computations** for each volume in the serie:
+   -Split each volume in two subvolumes containing the odd and even slices. 
+   -Perform groupwise non-rigid registration (using Elastix) between those two subvolumes.
+   -Interpolate the registered volumes are interpolated to recover initial volume resolution 
+   -Combine the interpolated registered subvolumes by voxelwise averaging, for generating the motion corrected volume.
+
+The **input arguments** of the module are:
+
+
 ## 1st outlier rejection and reference volume extaction
 ## Initial uterus rigid registration
 ## Brain rigid registration
