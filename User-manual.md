@@ -15,7 +15,7 @@ The SPAL extension has **8 main modules** to be executed in order, this are:
 
 In addition, **2 extra modules** have been included under the 'Utils' section:
 
-   - [Average MRI time serie](#average-MRI-time-serie)
+   - [Average MRI time serie](#average-mri-time-serie)
    - [Dicom2nii conversion](#dicom2nii-conversion)
 
 ## Bias correction
