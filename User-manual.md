@@ -76,7 +76,7 @@ The **outputs** of the module are:
    - The **indexes of the outlier volumes for each ROI**, as textfiles in the outlier's folder with name {ROI}Outliers_1.txt
 
 ## Initial uterus rigid registration
-This module performs an initial rigid alignment of the volumes in the BOLD series. This is done by applying a rigid registration over the uterus region of each of the volumes in the series to the reference volume extracted in the previous step. The results of this module serve as the initial rigid tranform for the tranforms in the next steps.
+This module performs an initial rigid alignment of the volumes in the BOLD series. This is done by applying a rigid registration over the uterus region of each of the volumes in the series to the reference volume extracted in the previous step. The results of this module serve as the initialization transforms for the registrations in the next steps.
 
 The module makes use of _rigidUterusParameters.txt_ elastix parameter file located in the '_config' folder. Do NOT modify the name of this file. If you have some experience with Elastix, feel free to modify the registration parameters of the parameter file to suit your needs.
 
