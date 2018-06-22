@@ -18,7 +18,7 @@ In addition, **2 extra modules** have been included under the 'Utils' section:
    - [Average MRI time serie](#average-mri-time-serie)
    - [Dicom2nii conversion](#dicom2nii-conversion)
 
-NOTE: Some of the modules take plenty of time to finish, specially the intravolume (3) and intervolume (4.1,4.2,4.3) movement correction. To check the execution progress, inspect periodically during the execution the corresponding log files stored in the 'Logs' dir in the output folder. 
+NOTE: Some of the modules take plenty of time to finish, specially the intravolume (3) and intervolume (4.1, 4.2, 4.3) movement correction steps. To check the execution progress, inspect periodically during the execution the corresponding log files stored in the 'Logs' dir in the output folder. The name if these files will be 'log_step{module number}.txt' 
 
 ## Bias correction
 The bias correction module performs the following **computations**:
