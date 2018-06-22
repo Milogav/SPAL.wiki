@@ -67,15 +67,14 @@ The **input arguments** of the module are:
    - **_Uterus/Brain/Liver/Placenta mask_**: path to a 3D .nii/.nii.gz file representing the ROI mask for all the volumes in the serie. The mask voxel values should be 0 for background and 1 for the ROI voxels. Uterus mask is a mandatory argument. Remaining region masks are optional. Type 'None' in the path selector to specify that a specific ROI mask is not available or considered. Defaults are 'None'
    - **_Brain/Liver/Placenta compression/expansion range_**: two numbers separated by a single space specifying the compress and expansion thresholds, respectively, for the ROI. Defaults: [0.8,1.2] for brain, [0.7,1.3] for liver and [0.5,1.5] for placenta.
    - **_Odd/Even jacobian from Intra-MC_**: paths to a 4D .nii/.nii.gz file representing the odd and even jacobian serie resulting from the previous step.
-   - **_Output folder_**: path to the folder to store the results of the execution
-   - **_Output name for outliers's folder_**: name for the output folder in which the indexes of the rejected volumes for each of the ROIs will be stored. This indexes are stored as textfiles
-   - **_Prefix for reference volume filename_**: prefix for the filename in which the reference volume will be stored. The final output name for this file will be {prefix}_{volume index}.nii.gz
-
+   - **_Output folder_**: path to the folder to store the results of the execution.
+   - **_Output name for outliers's folder_**: name for the output folder in which the indexes of the rejected volumes for each of the ROIs will be stored. This folder is created in the output path specified. The indexes are stored as textfiles. Default =  'Outliers'
+   - **_Prefix for reference volume filename_**: prefix for the filename in which the reference volume will be stored. The final output name for this file will be {prefix}_{volume index}.nii.gz. Default =  'refVol'
 
 The **outputs** of the module are:
-   - The **intra motion corrected BOLD serie**, as a 4D .nii.gz file
-   - The **odd jacobians of traformations**, as a 4D .nii.gz file with half the number of slices of the BOLD series. Each volume in this jacobian series store the odd jacobian of transformation of the corresponding volume in the original series. The output name of this file will be jacOdd_{Output filename}.nii.gz
-   - The **even jacobians of traformations**, as a 4D .nii.gz file with half the number of slices of the BOLD series. Each volume in this jacobian series store the even jacobian of transformation of the corresponding volume in the original series. The output name of this file will be jacEven_{Output filename}.nii.gz
+   - The extracted **reference volume**, as a 3D .nii.gz file
+   - The **indexes of the outlier volumes for each ROI**, as textfiles in the outlier's folder with name {ROI}Outliers_1.txt
+
 
 ## Initial uterus rigid registration
 ## Brain rigid registration
