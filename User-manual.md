@@ -29,9 +29,7 @@ The **input arguments** of the module are:
    - **_Input uterus mask_**: path to a 3D .nii/.nii.gz file representing the uterus mask for all the volumes in the serie. The mask voxel values should be 0 for background and 1 for uterus
    - **_Output folder_**: path to the folder to store the results of the execution
    - **_Output filename_**: name for the output bias corrected BOLD serie (default = bc_vols)
-
    - **_First/Last volume of the averaging frame_**: defines the range of volumes that will be inspected to calculate the average volume, including the first and last volumes selected. The first volume in the series corresponds to volume number 0. If the last volume selected exceeds the maximum number of volumes, all volumes from the first volume are selected for averaging.
-
    - The remaining parameters define some options for N4 ITK bias field correction. See Slicer's [doc](https://www.slicer.org/wiki/Documentation/4.3/Modules/N4ITKBiasFieldCorrection) for more information.
 
 The **outputs** of the module are:
@@ -153,5 +151,25 @@ The **input arguments** of the module are:
 The **outputs** of the module are:
    - The **time activity curve information** for the input ROI, as a .csv file with name {Output name}.csv. Outlier volumes values in this file will appear as '-'
 
-## Average MRI time serie 
+## Average MRI time serie
+This extra module calculates the average volume within an input volume range in the BOLD serie. The average is computed over the last dimension of the 4D serie.
+
+The **input arguments** of the module are:
+   - **_Input BOLD volume_**: path to a 4D .nii/.nii.gz file representing the BOLD serie.
+   - **_First/Last volume of the averaging frame_**: defines the range of volumes that will be inspected to calculate the average volume, including the first and last volumes selected. The first volume in the series corresponds to volume number 0. If the last volume selected exceeds the maximum number of volumes, all volumes from the first volume are selected for averaging.
+    - **_Output folder_**: path to the folder to store the results of the execution.
+    - **_Output filename_**: name for the output average volume (default = avg_vols)
+
+The **outputs** of the module are:
+   - The **average volume within the frame selected**, as a 3D .nii.gz file
+
 ## Dicom2nii conversion
+This extra module performs dicom to nii file conversion using the dcm2nii tool.
+
+The **input arguments** of the module are:
+   - **_Input dicom serie directory_**: path to the directory containing the dicom files of the image to be converted.
+    - **_Output folder_**: path to the folder to store the results of the execution.
+    - **_Output filename_**: name for the output converted file
+
+The **outputs** of the module are:
+   - The **nii converted image**, as a .nii.gz file
