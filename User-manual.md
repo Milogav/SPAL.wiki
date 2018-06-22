@@ -115,7 +115,7 @@ The module makes use of _nonRigidUterusParameters.txt_ elastix parameter file lo
 
 The **input arguments** of the module are:
    - **_Intra-MC BOLD volume_**: path to a 4D .nii/.nii.gz file representing the a intravolume motion corrected BOLD serie resulting from the intravolume movement correction module.
-   - **_Reference volume_**: path to a 3D .nii/.nii.gz file representing the reference volume extracted in the previous step, to be used as the fixed volume for registration.
+   - **_Reference volume_**: path to a 3D .nii/.nii.gz file representing the reference volume previousy extracted, to be used as the fixed volume for registration.
     - **_Input uterus mask_**: path to a 3D .nii/.nii.gz file representing the uterus mask for all the volumes in the serie. The mask voxel values should be 0 for background and 1 for uterus.
     - **_initial rigid uterus transforms folder_**: path to the folder containing the rigid initialization transforms estimated by the initial uterus rigid registration module.
     - **_Output folder_**: path to the folder to store the results of the execution.
@@ -126,6 +126,21 @@ The **outputs** of the module are:
    - The jacobian of the transformation, as a 4D .nii.gz file with name 'jac_{Output filename}.nii.gz'
 
 ## 2nd outlier rejection
+The 2nd outlier rejection module performs a voxel intensity based volume rejection. For each volume in the series, a voxel will be labeled as outlier if the absolute difference of this voxel and the same voxel in the contiguous volume is higher than a mean voxel value within the ROI in the contiguous volume. If a volume has a certain amount of outlier voxels for a ROI, it will be labelled as an outlier volume. For specific details, please refer to the [paper](http://dx.doi.org/10.1002/jmri.25585).
+
+The **input arguments** of the module are:
+   - **_Non-rigid (uterus) inter-MC bold_**: path to a 4D .nii/.nii.gz file representing the non-rigid intervolume motion corrected BOLD serie resulting from the previous step.
+   - **_Rigid (brain) inter-MC bold_**: path to a 4D .nii/.nii.gz file representing the rigid intervolume motion corrected BOLD serie resulting from the brain rigid registration step. This argument is optional. Type 'None' in the path selector to specify that this volume and/or the brain mask are not available or not to be considered. Default is 'None'
+   - **_Reference volume_**: path to a 3D .nii/.nii.gz file representing the reference volume extracted previously. It will be used as the starting time point to check the outliers.
+   - **_Brain/Liver/Placenta mask_**: path to a 3D .nii/.nii.gz file representing the ROI mask for all the volumes in the serie. The mask voxel values should be 0 for background and 1 for the ROI voxels. Uterus mask is a mandatory argument. Remaining region masks are optional. Type 'None' in the path selector to specify that a specific ROI mask is not available or to be considered. Defaults are 'None'
+   - **_Max perc outlier voxels for Brain/Liver/Placenta_**: a floating number between 0-1 to specify the maximum percentage of outlier voxels to be tolerated for a volume. If the percentage of outlier voxels for a volume and ROI is higher than the input value, the volume is rejected for that ROI. Defaults = 0.05 i.e 5%
+   - **_Output folder_**: path to the folder to store the results of the execution.
+   - **_Output name for outliers's folder_**: name for the output folder in which the indexes of the rejected volumes for each of the ROIs will be stored. This folder is created in the output path specified if it does not exist. The indexes are stored as textfiles. Default =  'Outliers'
+
+The **outputs** of the module are:
+   - The **indexes of the outlier volumes for each ROI**, as textfiles in the outlier's folder with name {ROI}Outliers_2.txt
+
+
 ## Time activity curves generation
 ## Average MRI time serie 
 ## Dicom2nii conversion
