@@ -5,7 +5,7 @@ The intention of this user manual is to just to provide some guidance regarding 
 The SPAL extension has **8 main modules** to be executed in order, this are:
 
    - 1   [Bias correction](#Bias-correction)
-   - 2   [Intra-volume movement correction](#Intra-volume-movement-correction)
+   - 2   [Intravolume movement correction](#Intravolume-movement-correction)
    - 3   [1st outlier rejection and reference volume extaction](#1st-outlier-rejection-and-reference-volume-extaction)
    - 4.1 [Initial uterus rigid registration](#Initial-uterus-rigid-registration)
    - 4.2 [Brain rigid registration](#Brain-rigid-registration)
@@ -38,7 +38,7 @@ The **outputs** of the module are:
    - The bias corrected BOLD serie, as a 4D .nii.gz file
    - The estimated bias field of the average volume, as a 3D .nii.gz file
 
-## Intra-volume movement correction
+## Intravolume movement correction
 The intra-volume movement correction module performs the following **computations** for each volume in the serie:
    -Split each volume in two subvolumes containing the odd and even slices. 
    -Perform groupwise non-rigid registration (using Elastix) between those two subvolumes.
