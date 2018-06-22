@@ -146,7 +146,7 @@ This last module generates the time activity curves of an input BOLD serie withi
 The **input arguments** of the module are:
    - **_Intra-MC BOLD volume_**: path to a 4D .nii/.nii.gz file representing a BOLD serie. This should be a corrected BOLD series resulting from the previous steps, i.e the non-rigid aligned BOLD series within uterus or the rigid aligned BOLD series within brain.
    - **_ROI mask_**: path to a 3D .nii/.nii.gz file representing the ROI mask for all the volumes in the serie. The mask voxel values should be 0 for background and 1 for foreground voxels.
-   - **_ROI 1st/2nd outliers: path to the textfile containing the indexes of the outlier voxels for the input ROI. The indexes define the number of the volumes in the series to be rejected starting from 0. The mean and std for these volumes will no be calculated. These input arguments are optional. Type 'None' if no outlier list is available or not to be considered. Default = 'None'
+   - **_ROI 1st/2nd outliers_**: path to the textfile containing the indexes of the outlier voxels for the input ROI. The indexes define the number of the volumes in the series to be rejected starting from 0. The mean and std for these volumes will no be calculated. These input arguments are optional. Type 'None' if no outlier list is available or not to be considered. Default = 'None'
    - **_Output folder_**: path to the folder to store the results of the execution.
    - **_Output name for time activity curve file_**: name for the output file which stores the time activity curve information
 
