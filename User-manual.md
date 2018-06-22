@@ -45,7 +45,7 @@ The intra-volume movement correction module performs the following **computation
    - Interpolate the registered volumes to recover initial volume resolution 
    - Combine the interpolated registered subvolumes by voxelwise averaging to generate the motion corrected volume.
 
-This modules makes use of the 'intraMCnonRigidParameters.txt', 'IdentityTemplate.txt', 'CombinationTemplate.txt' and 'Inversion.txt' elastix parameter files in the '_config' folder. Do NOT modify the name of this files. If you have some experience with Elastix, feel free to modify the registration parameters of 'intraMCnonRigidParameters.txt' and 'Inversion.txt' to suit your needs.
+This modules makes use of _intraMCnonRigidParameters.txt_, _IdentityTemplate.txt_, _CombinationTemplate.txt_ and _Inversion.txt_ elastix parameter files in the '_config' folder. Do NOT modify the name of this files. If you have some experience with Elastix, feel free to modify the registration parameters of the parameter files to suit your needs.
 
 The **input arguments** of the module are:
    - **_Input BOLD volume_**: path to a 4D .nii/.nii.gz file representing the a BOLD serie. This should be the bias corrected BOLD from the previous step.
@@ -54,8 +54,8 @@ The **input arguments** of the module are:
 
 The **outputs** of the module are:
    - The **intra motion corrected BOLD serie**, as a 4D .nii.gz file
-   - The **odd jacobians of traformations**, as a 4D .nii.gz file with half the number of slices of the BOLD series. Each volume in this jacobian series store the odd jacobian of transformation of the corresponding volume in the original series.
-   - The **even jacobians of traformations**, as a 4D .nii.gz file with half the number of slices of the BOLD series. Each volume in this jacobian series store the even jacobian of transformation of the corresponding volume in the original series.
+   - The **odd jacobians of traformations**, as a 4D .nii.gz file with half the number of slices of the BOLD series. Each volume in this jacobian series store the odd jacobian of transformation of the corresponding volume in the original series. The output name of this file will be jacOdd_{Output filename}.nii.gz
+   - The **even jacobians of traformations**, as a 4D .nii.gz file with half the number of slices of the BOLD series. Each volume in this jacobian series store the even jacobian of transformation of the corresponding volume in the original series. The output name of this file will be jacEven_{Output filename}.nii.gz
 
 ## 1st outlier rejection and reference volume extaction
 ## Initial uterus rigid registration
