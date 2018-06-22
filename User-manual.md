@@ -40,10 +40,10 @@ The **outputs** of the module are:
 
 ## Intravolume movement correction
 The intra-volume movement correction module performs the following **computations** for each volume in the serie:
-   -Split each volume in two subvolumes containing the odd and even slices. 
-   -Perform groupwise non-rigid registration (using Elastix) between those two subvolumes.
-   -Interpolate the registered volumes are interpolated to recover initial volume resolution 
-   -Combine the interpolated registered subvolumes by voxelwise averaging, for generating the motion corrected volume.
+   - Split each volume in two subvolumes containing the odd and even slices. 
+   - Perform groupwise non-rigid registration (using Elastix) between those two subvolumes.
+   - Interpolate the registered volumes are interpolated to recover initial volume resolution 
+   - Combine the interpolated registered subvolumes by voxelwise averaging, for generating the motion corrected volume.
 
 The **input arguments** of the module are:
 
