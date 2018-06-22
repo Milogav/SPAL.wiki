@@ -66,7 +66,7 @@ The **input arguments** of the module are:
    - **_Intra-MC BOLD volume_**: path to a 4D .nii/.nii.gz file representing the a intra motion correction BOLD serie resulting from the previous step.
    - **_Uterus/Brain/Liver/Placenta mask_**: path to a 3D .nii/.nii.gz file representing the ROI mask for all the volumes in the serie. The mask voxel values should be 0 for background and 1 for the ROI voxels. Uterus mask is a mandatory argument. Remaining region masks are optional. Type 'None' in the path selector to specify that a specific ROI mask is not available or considered. Defaults are 'None'
    - **_Brain/Liver/Placenta compression/expansion range_**: two numbers separated by a single space specifying the compress and expansion thresholds, respectively, for the ROI. Defaults: [0.8,1.2] for brain, [0.7,1.3] for liver and [0.5,1.5] for placenta.
-   - Odd/Even jacobian from Intra-MC: paths to a 4D .nii/.nii.gz file representing the odd and even jacobian serie resulting from the previous step.
+   - **_Odd/Even jacobian from Intra-MC_**: paths to a 4D .nii/.nii.gz file representing the odd and even jacobian serie resulting from the previous step.
    - **_Output folder_**: path to the folder to store the results of the execution
    - **_Output name for outliers's folder_**: name for the output folder in which the indexes of the rejected volumes for each of the ROIs will be stored. This indexes are stored as textfiles
    - **_Prefix for reference volume filename_**: prefix for the filename in which the reference volume will be stored. The final output name for this file will be {prefix}_{volume index}.nii.gz
