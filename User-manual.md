@@ -93,7 +93,38 @@ The **outputs** of the module are:
    - The **rigid transforms files** for each volume, stored in the rigid transform folder inside the output folder, with names rigidTrf_vol{volume index}.
 
 ## Brain rigid registration
+This module performs a rigid registration of each volume in the BOLD series to the reference volume within the brain mask, using as initial transformation the corresponding rigid transformation estimated by the _initial uterus rigid registration_ module.
+
+The module makes use of _rigidBrainParameters.txt_ elastix parameter file located in the '_config' folder. Do NOT modify the name of this file. If you have some experience with Elastix, feel free to modify the registration parameters of the file to suit your needs.
+
+The **input arguments** of the module are:
+   - **_Intra-MC BOLD volume_**: path to a 4D .nii/.nii.gz file representing the a intravolume motion corrected BOLD serie resulting from the intravolume movement correction module.
+   - **_Reference volume_**: path to a 3D .nii/.nii.gz file representing the reference volume previously extracted, to be used as the fixed volume for registration.
+    - **_Input brain mask_**: path to a 3D .nii/.nii.gz file representing the brain mask for all the volumes in the serie. The mask voxel values should be 0 for background and 1 for brain.
+    - **_initial rigid uterus transforms folder_**: path to the folder containing the rigid initialization transforms estimated by the initial uterus rigid registration module.
+    - **_Output folder_**: path to the folder to store the results of the execution.
+    - **_Output filename_**: name for the output rigidly aligned BOLD serie within the brain mask (default = inter_mc_brainRigid)
+
+The **outputs** of the module are:
+   - The final **rigid aligned BOLD series within brain ROI**, as a 4D .nii.gz file
+
 ## Non-rigid uterus registration
+This module performs a non-rigid registration of each volume in the BOLD series to the reference volume within the uterus mask, using as initial transformation the corresponding rigid transformation estimated by the _initial uterus rigid registration_ module.
+
+The module makes use of _nonRigidUterusParameters.txt_ elastix parameter file located in the '_config' folder. Do NOT modify the name of this file. If you have some experience with Elastix, feel free to modify the registration parameters of the file to suit your needs.
+
+The **input arguments** of the module are:
+   - **_Intra-MC BOLD volume_**: path to a 4D .nii/.nii.gz file representing the a intravolume motion corrected BOLD serie resulting from the intravolume movement correction module.
+   - **_Reference volume_**: path to a 3D .nii/.nii.gz file representing the reference volume extracted in the previous step, to be used as the fixed volume for registration.
+    - **_Input uterus mask_**: path to a 3D .nii/.nii.gz file representing the uterus mask for all the volumes in the serie. The mask voxel values should be 0 for background and 1 for uterus.
+    - **_initial rigid uterus transforms folder_**: path to the folder containing the rigid initialization transforms estimated by the initial uterus rigid registration module.
+    - **_Output folder_**: path to the folder to store the results of the execution.
+    - **_Output filename_**: name for the output non-rigidly aligned BOLD serie within the uterus mask (default = inter_mc_uterusNonRigid)
+
+The **outputs** of the module are:
+   - The final **non-rigid aligned BOLD series within uterus ROI**, as a 4D .nii.gz file
+   - The jacobian of the transformation, as a 4D .nii.gz file with name 'jac_{Output filename}.nii.gz'
+
 ## 2nd outlier rejection
 ## Time activity curves generation
 ## Average MRI time serie 
