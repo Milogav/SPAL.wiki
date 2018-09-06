@@ -100,10 +100,10 @@ The module makes use of _rigidBrainParameters.txt_ elastix parameter file locate
 The **input arguments** of the module are:
    - **_Intra-MC BOLD volume_**: path to a 4D .nii/.nii.gz file representing the a intravolume motion corrected BOLD serie resulting from the intravolume movement correction module.
    - **_Reference volume_**: path to a 3D .nii/.nii.gz file representing the reference volume previously extracted, to be used as the fixed volume for registration.
-    - **_Input brain mask_**: path to a 3D .nii/.nii.gz file representing the brain mask for all the volumes in the serie. The mask voxel values should be 0 for background and 1 for brain.
-    - **_initial rigid uterus transforms folder_**: path to the folder containing the rigid initialization transforms estimated by the initial uterus rigid registration module.
-    - **_Output folder_**: path to the folder to store the results of the execution.
-    - **_Output filename_**: name for the output rigidly aligned BOLD serie within the brain mask (default = inter_mc_brainRigid)
+   - **_Input brain mask_**: path to a 3D .nii/.nii.gz file representing the brain mask for all the volumes in the serie. The mask voxel values should be 0 for background and 1 for brain.
+   - **_Initial rigid uterus transforms folder_**: path to the folder containing the rigid initialization transforms estimated by the initial uterus rigid registration module.
+   - **_Output folder_**: path to the folder to store the results of the execution.
+   - **_Output filename_**: name for the output rigidly aligned BOLD serie within the brain mask (default = inter_mc_brainRigid)
 
 The **outputs** of the module are:
    - The final **rigid aligned BOLD series within brain ROI**, as a 4D .nii.gz file
@@ -117,7 +117,7 @@ The **input arguments** of the module are:
    - **_Intra-MC BOLD volume_**: path to a 4D .nii/.nii.gz file representing the a intravolume motion corrected BOLD serie resulting from the intravolume movement correction module.
    - **_Reference volume_**: path to a 3D .nii/.nii.gz file representing the reference volume previousy extracted, to be used as the fixed volume for registration.
    - **_Input uterus mask_**: path to a 3D .nii/.nii.gz file representing the uterus mask for all the volumes in the serie. The mask voxel values should be 0 for background and 1 for uterus.
-    - **_initial rigid uterus transforms folder_**: path to the folder containing the rigid initialization transforms estimated by the initial uterus rigid registration module.
+   - **_Initial rigid uterus transforms folder_**: path to the folder containing the rigid initialization transforms estimated by the initial uterus rigid registration module.
    - **_Output folder_**: path to the folder to store the results of the execution.
    - **_Output filename_**: name for the output non-rigidly aligned BOLD serie within the uterus mask (default = inter_mc_uterusNonRigid)
 
