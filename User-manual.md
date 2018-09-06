@@ -83,10 +83,10 @@ The module makes use of _rigidUterusParameters.txt_ elastix parameter file locat
 The **input arguments** of the module are:
    - **_Intra-MC BOLD volume_**: path to a 4D .nii/.nii.gz file representing the a intravolume motion corrected BOLD serie resulting from the intravolume movement correction module.
    - **_Reference volume_**: path to a 3D .nii/.nii.gz file representing the reference volume extracted in the previous step, to be used as the fixed volume for registration.
-    - **_Input uterus mask_**: path to a 3D .nii/.nii.gz file representing the uterus mask for all the volumes in the serie. The mask voxel values should be 0 for background and 1 for uterus
-    - **_Output folder_**: path to the folder to store the results of the execution.
-    - **_Output filename_**: name for the output initial rigidly aligned BOLD serie within the uterus mask (default = inter_mc_uterusRigid)
-    - **_Output transforms folder name_**: name for the folder in which the rigid transforms for each volumes will be stored (Default = RigidTransforms). This files will be used in the next steps, do NOT modify the filenames. The rigid transform file for the reference volume index will not be present, as the registration of the reference volume to the reference volume is skipped for obvious reasons.
+   - **_Input uterus mask_**: path to a 3D .nii/.nii.gz file representing the uterus mask for all the volumes in the serie. The mask voxel values should be 0 for background and 1 for uterus
+   - **_Output folder_**: path to the folder to store the results of the execution.
+   - **_Output filename_**: name for the output initial rigidly aligned BOLD serie within the uterus mask (default = inter_mc_uterusRigid)
+   - **_Output transforms folder name_**: name for the folder in which the rigid transforms for each volumes will be stored (Default = RigidTransforms). This files will be used in the next steps, do NOT modify the filenames. The rigid transform file for the reference volume index will not be present, as the registration of the reference volume to the reference volume is skipped for obvious reasons.
 
 The **outputs** of the module are:
    - The initial **rigid aligned BOLD series within uterus**, as a 4D .nii.gz file
