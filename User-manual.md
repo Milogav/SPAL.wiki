@@ -1,4 +1,4 @@
-The intention of this user manual is to just to provide some guidance regarding the execution of the extension. To get a proper understanding of the underlaying algorithms, please refer to the [paper](http://dx.doi.org/10.1002/jmri.25585).
+The intention of this user manual is just to provide some guidance regarding the execution of the extension. To get a proper understanding of the underlaying algorithms, please refer to the [paper](http://dx.doi.org/10.1002/jmri.25585).
 
 # Execution pipeline
 
@@ -159,8 +159,8 @@ This extra module calculates the average volume within an input volume range in 
 The **input arguments** of the module are:
    - **_Input BOLD volume_**: path to a 4D .nii/.nii.gz file representing the BOLD serie.
    - **_First/Last volume of the averaging frame_**: defines the range of volumes that will be inspected to calculate the average volume, including the first and last volumes selected. The first volume in the series corresponds to volume number 0. If the last volume selected exceeds the maximum number of volumes, all volumes from the first volume are selected for averaging.
-    - **_Output folder_**: path to the folder to store the results of the execution.
-    - **_Output filename_**: name for the output average volume (default = avg_vols)
+   - **_Output folder_**: path to the folder to store the results of the execution.
+   - **_Output filename_**: name for the output average volume (default = avg_vols)
 
 The **outputs** of the module are:
    - The **average volume within the frame selected**, as a 3D .nii.gz file
@@ -170,8 +170,8 @@ This extra module performs dicom to nii file conversion using the dcm2nii tool.
 
 The **input arguments** of the module are:
    - **_Input dicom serie directory_**: path to the directory containing the dicom files of the image to be converted.
-    - **_Output folder_**: path to the folder to store the results of the execution.
-    - **_Output filename_**: name for the output converted file
+   - **_Output folder_**: path to the folder to store the results of the execution.
+   - **_Output filename_**: name for the output converted file
 
 The **outputs** of the module are:
    - The **nii converted image**, as a .nii.gz file
