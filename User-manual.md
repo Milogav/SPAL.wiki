@@ -2,7 +2,7 @@ The intention of this user manual is just to provide some guidance regarding the
 
 # Execution pipeline
 
-The SPAL extension has **8 main modules** to be executed in order, this are:
+The SPAL extension has **8 main modules** to be executed in order, these are:
 
    - 1 -   [Bias correction](#Bias-correction)
    - 2 -   [Intravolume movement correction](#intravolume-movement-correction)
@@ -22,8 +22,8 @@ NOTE: Some of the modules take plenty of time to finish, specially the intravolu
 
 ## Bias correction
 The bias correction module performs the following **computations**:
-   - Calculate the average volume of the valid volumes inside the selected averaging frame
-   - Estime the bias field of the average volume using N4 ITK bias correction algorithm
+   - Calculate the average volume using the selected frames
+   - Estimate the bias field of the average volume using N4 ITK bias correction algorithm
    - Use this bias field to correct each volume in the input BOLD series
 
 The **input arguments** of the module are:
@@ -65,7 +65,7 @@ This module performs the following **computations**:
 The **input arguments** of the module are:
    - **_Intra-MC BOLD volume_**: path to a 4D .nii/.nii.gz file representing the a intravolume motion corrected BOLD serie resulting from the previous step.
    - **_Uterus/Brain/Liver/Placenta mask_**: path to a 3D .nii/.nii.gz file representing the ROI mask for all the volumes in the serie. The mask voxel values should be 0 for background and 1 for the ROI voxels. Uterus mask is a mandatory argument. Remaining region masks are optional. Type 'None' in the path selector to specify that a specific ROI mask is not available or considered. Defaults are 'None'
-   - **_Brain/Liver/Placenta compression/expansion range_**: two numbers separated by a single space specifying the compress and expansion thresholds, respectively, for the ROI. Defaults: [0.8,1.2] for brain, [0.7,1.3] for liver and [0.5,1.5] for placenta.
+   - **_Brain/Liver/Placenta compression/expansion range_**: two numbers separated by a single space specifying the compression and expansion thresholds, respectively, for the ROI. Defaults: [0.8,1.2] for brain, [0.7,1.3] for liver and [0.5,1.5] for placenta.
    - **_Odd/Even jacobian from Intra-MC_**: paths to a 4D .nii/.nii.gz file representing the odd and even jacobian serie resulting from the previous step.
    - **_Output folder_**: path to the folder to store the results of the execution.
    - **_Output name for outliers's folder_**: name for the output folder in which the indexes of the rejected volumes for each of the ROIs will be stored. This folder is created in the output path specified. The indexes are stored as textfiles. Default =  'Outliers'
